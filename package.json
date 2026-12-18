@@ -1,0 +1,21 @@
+{
+  "name": "checkoutfee-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Manifest V3 Chrome extension for CheckoutFee — instant Stripe, PayPal, Square, and Shopify Payments fee & reverse-pricing calculator.",
+  "homepage": "https://checkoutfee.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usoftglobal/checkoutfee-extension.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "clean": "rm -rf dist release"
+  }
+}

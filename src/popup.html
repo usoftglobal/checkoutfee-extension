@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment Fee Calculator — CheckoutFee</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="icons/icon32.png" alt="CheckoutFee" class="brand-icon" />
+          <div>
+            <h1>Payment Fee Calculator</h1>
+            <p class="subtitle">Stripe · PayPal · Square · Shopify · Zero permissions</p>
+          </div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button id="tab-forward" class="tab active" role="tab" aria-selected="true" type="button">
+            Net Payout
+          </button>
+          <button id="tab-reverse" class="tab" role="tab" aria-selected="false" type="button">
+            Reverse Price
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <div class="form-grid">
+          <label class="field">
+            <span id="amount-label">Sale Amount (USD)</span>
+            <input id="amount-input" type="number" min="1" max="10000000" step="1" value="100" />
+          </label>
+          <label class="field">
+            <span>Processor &amp; Channel</span>
+            <select id="processor-select"></select>
+          </label>
+        </div>
+
+        <div class="presets">
+          <button type="button" class="pill" data-amount="29">$29</button>
+          <button type="button" class="pill" data-amount="99">$99</button>
+          <button type="button" class="pill" data-amount="250">$250</button>
+          <button type="button" class="pill" data-amount="1000">$1,000</button>
+          <button type="button" class="pill" data-amount="5000">$5,000</button>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle">
+            <input id="toggle-intl" type="checkbox" />
+            <span>International Card (+1.0%–1.5%)</span>
+          </label>
+          <label class="toggle">
+            <input id="toggle-fx" type="checkbox" />
+            <span>Currency FX (+1.0%–3.5%)</span>
+          </label>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi highlight">
+            <span id="primary-kpi-label" class="kpi-label">You Receive (Net)</span>
+            <strong id="primary-kpi-val" class="kpi-value">$0.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Processor Fee</span>
+            <strong id="fee-kpi-val" class="kpi-value negative">$0.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Effective Fee %</span>
+            <strong id="pct-kpi-val" class="kpi-value">0.00%</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Applied Schedule</span>
+            <strong id="sched-kpi-val" class="kpi-value small">2.90% + $0.30</strong>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2 id="table-heading">Side-by-Side Comparison (Cheapest First)</h2>
+          <span id="table-meta" class="meta"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Processor</th>
+                <th class="num">Fee</th>
+                <th id="col-result" class="num">You Net</th>
+                <th class="num">Eff. %</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-body"></tbody>
+          </table>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <a
+          class="cta-btn"
+          href="https://checkoutfee.com/?utm_source=chrome_ext&utm_medium=extension&utm_campaign=fee_calc"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Full Processor Rates &amp; FX Traps on CheckoutFee.com ↗
+        </a>
+        <div class="footer-links">
+          <a href="https://checkoutfee.com/calculators?utm_source=chrome_ext&utm_medium=extension" target="_blank" rel="noopener noreferrer">All Calculators</a>
+          <span>·</span>
+          <a href="https://checkoutfee.com/compare/stripe-vs-paypal?utm_source=chrome_ext&utm_medium=extension" target="_blank" rel="noopener noreferrer">Stripe vs PayPal</a>
+          <span>·</span>
+          <a href="https://checkoutfee.com/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
