@@ -4,7 +4,7 @@
 `Payment Fee Calculator by CheckoutFee`
 
 ## Short Description (<= 132 chars)
-`Calculate Stripe, PayPal, Square & Shopify Payments fees, net payout, and reverse pricing (charge buyer to net $X). Zero permissions.`
+`Calculate Stripe, PayPal, Square & Shopify Payments fees, net payout & reverse pricing (charge buyer to net $X). Zero permissions.`
 
 ## Detailed Description
 Know your exact net payout—or the exact invoice amount to charge a client to keep your target net—in one click from your Chrome toolbar.
